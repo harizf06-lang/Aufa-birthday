@@ -1,2 +1,2 @@
 # Aufa-birthday
-Special Birthday Surprice for Aufa 🦝
+Special Birthday Surprise for Aufa 🦝
