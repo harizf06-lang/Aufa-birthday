@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Aufa ♡</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #faf7f2;
+  color: #554943;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 24px;
+}
+
+.heart {
+  color: #d99a9c;
+  font-size: 35px;
+  animation: beat 1.5s infinite;
+}
+
+h1 {
+  font-size: clamp(38px, 10vw, 58px);
+  font-weight: normal;
+  margin: 18px 0;
+}
+
+p {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #887a71;
+}
+
+button {
+  margin-top: 25px;
+  padding: 14px 27px;
+  background: #d9a6a4;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#surprise {
+  display: none;
+  margin-top: 28px;
+  max-width: 340px;
+  animation: appear 1s ease;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+<main>
+  <div class="heart">♡</div>
+
+  <p>A LITTLE SOMETHING FOR SOMEONE SPECIAL</p>
+
+  <h1>Happy Birthday,<br>Aufa.</h1>
+
+  <p>
+    Today is all about you.<br>
+    And I'm so lucky to have you in my life.
+  </p>
+
+  <button onclick="showSurprise()">
+    Open your surprise ♡
+  </button>
+
+  <div id="surprise">
+    <h2>To my favourite girl,</h2>
+    <p>
+      Happy birthday, sayang! ♡
+      <br><br>
+      Thank you for being my favourite person
+      to annoy, laugh with and love.
+      <br><br>
+      Happy birthday, Aufa! ❤️  i hope today reminds you how loved and appreciated you are. thank you aufa for always being my person, for all the laughs and every memory we've made together.  one year, six months and twenty-seven days with you, and i still get excited about all the little things we get to experience next. i can't promise that i will never make u mad sometimes but i can promise to keep choosing you, loving you the best i can and keep on trying on you. i hope this new year brings you so much happiness, and everything your heart has been wishing for. MY  birthday girl. you deserve it.  i love you, Aufa. Happy birthday, my favourite . 💗
+      <br><br>
+      I love you, Aufa. ♡
+    </p>
+    <div class="heart">♥️</div>
+  </div>
+</main>
+
+<script>
+function showSurprise() {
+  document.getElementById("surprise").style.display = "block";
+}
+</script>
+</body>
+</html>
