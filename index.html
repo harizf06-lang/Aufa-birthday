@@ -7,13 +7,9 @@
 <title>Happy Birthday, Aufa ♡</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -26,12 +22,11 @@ body {
 
 .hero {
   min-height: 100vh;
-  padding: 75px 22px 55px;
+  padding: 65px 22px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  position: relative;
   background:
     radial-gradient(circle at 10% 15%, #ffe2eb 0 5%, transparent 6%),
     radial-gradient(circle at 90% 75%, #fce2ee 0 6%, transparent 7%),
@@ -52,11 +47,9 @@ h1 {
   color: #b66d91;
 }
 
-.subtitle {
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: #b98a9e;
+h2 {
+  color: #b66d91;
+  font-weight: normal;
 }
 
 p {
@@ -64,6 +57,12 @@ p {
   font-size: 14px;
   line-height: 1.9;
   color: #927b88;
+}
+
+.subtitle {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #b98a9e;
 }
 
 button {
@@ -82,6 +81,10 @@ button:active {
   transform: scale(.96);
 }
 
+.section {
+  padding: 65px 20px;
+}
+
 #surprise {
   display: none;
   max-width: 340px;
@@ -92,26 +95,12 @@ button:active {
   animation: appear 1s ease;
 }
 
-.section {
-  padding: 65px 20px;
-}
-
-.section h2 {
-  color: #b66d91;
-  font-size: 30px;
-  font-weight: normal;
-}
-
-.section-intro {
-  margin-bottom: 30px;
-}
-
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 14px;
   max-width: 650px;
-  margin: auto;
+  margin: 30px auto;
 }
 
 .photo {
@@ -120,7 +109,7 @@ button:active {
   border-radius: 12px;
   box-shadow: 0 4px 16px #d9aabb33;
   transform: rotate(var(--tilt));
-  transition: transform .3s ease;
+  transition: .3s;
 }
 
 .photo:hover {
@@ -132,25 +121,130 @@ button:active {
   height: 175px;
   object-fit: cover;
   border-radius: 7px;
-  display: block;
 }
 
 .photo p {
   font-family: Georgia, serif;
   font-size: 12px;
-  margin: 10px 0 0;
-  color: #a87991;
+  margin-bottom: 0;
+}
+
+.cake-section {
+  padding: 65px 20px;
+  background: #fff0f5;
+}
+
+.cake {
+  position: relative;
+  width: 190px;
+  height: 145px;
+  margin: 45px auto 20px;
+}
+
+.cake-top {
+  position: absolute;
+  top: 35px;
+  left: 10px;
+  width: 170px;
+  height: 45px;
+  background: #ffb9d0;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.cake-body {
+  position: absolute;
+  top: 55px;
+  left: 10px;
+  width: 170px;
+  height: 75px;
+  background: #f5a8c1;
+  border-radius: 0 0 18px 18px;
+}
+
+.cake-body::after {
+  content: "♡  ♡  ♡";
+  display: block;
+  color: white;
+  font-size: 20px;
+  padding-top: 25px;
+}
+
+.candle {
+  position: absolute;
+  bottom: 100px;
+  left: 85px;
+  width: 12px;
+  height: 40px;
+  background: repeating-linear-gradient(
+    45deg, white 0 5px, #e9a9c2 5px 10px
+  );
+  z-index: 3;
+}
+
+.flame {
+  position: absolute;
+  top: -17px;
+  left: 2px;
+  width: 9px;
+  height: 15px;
+  background: #ffb347;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  animation: flicker .5s infinite alternate;
+}
+
+.blown .flame { display: none; }
+
+#cake-message {
+  display: none;
+  animation: appear 1s ease;
+}
+
+.letter-section {
+  padding: 65px 20px;
+  background: #fff8fa;
+}
+
+.envelope {
+  max-width: 320px;
+  margin: 25px auto;
+  padding: 35px 20px;
+  background: #fce0eb;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px #d9aabb33;
+}
+
+#letter {
+  display: none;
+  max-width: 550px;
+  margin: 25px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 15px;
+  text-align: left;
+  box-shadow: 0 4px 20px #d9aabb33;
+  animation: appear 1s ease;
+}
+
+#letter p {
+  font-family: Georgia, serif;
+  font-size: 14px;
+}
+
+.counter-section {
+  padding: 60px 20px;
+  background: #fceaf1;
+}
+
+.counter {
+  font-size: 27px;
+  color: #b66d91;
+  line-height: 1.8;
 }
 
 .closing {
   padding: 55px 20px;
-  background: #fceaf1;
-}
-
-.closing h2 {
-  font-size: 27px;
-  color: #b66d91;
-  font-weight: normal;
 }
 
 footer {
@@ -165,10 +259,6 @@ footer {
   z-index: 5;
   pointer-events: none;
   animation: rise 7s linear forwards;
-}
-
-@keyframes beat {
-  50% { transform: scale(1.2); }
 }
 
 @keyframes float {
@@ -187,13 +277,13 @@ footer {
   }
 }
 
-@media (max-width: 380px) {
-  .gallery {
-    gap: 9px;
-  }
-  .photo img {
-    height: 140px;
-  }
+@keyframes flicker {
+  to { transform: rotate(-45deg) scale(.8); }
+}
+
+@media(max-width:380px) {
+  .gallery { gap: 9px; }
+  .photo img { height: 140px; }
 }
 </style>
 </head>
@@ -202,138 +292,232 @@ footer {
 
 <section class="hero">
   <div class="decor">🎀 ✨ 🌷</div>
-
   <p class="subtitle">A LITTLE SOMETHING FOR SOMEONE SPECIAL</p>
 
-  <h1>Happy Birthday,<br>Aufa 🦝</h1>
+  <h1>Happy Birthday,<br>Aufa ♡</h1>
 
   <p>
     Today is all about you.<br>
-    And I'm so grateful to have you in my life.
+    I'm so grateful to have you in my life.
   </p>
 
-  <div class="decor">♡ 🌸 ♡</div>
+  <div class="decor">🌸</div>
 
   <button onclick="showSurprise()">
-    Open your surprise ♡
+    Open your surprise 
   </button>
 
   <div id="surprise">
     <h2>To my favourite girl,</h2>
     <p>
-      Happy Birthday, AUFA! ♡
+      Happy birthday, Aufa! ♡
       <br><br>
-      i hope today reminds you of how special you are, not just to me but to everyone lucky enough to have you in their lives. i wish I could make today as beautiful as you deserve, because honestly aufa, idk how to interpret it, no amount of words could ever fully explain how much you really mean to me aufa.
-
-Sometimes i wonderhow i can have someone like you in my life. aufa cantik, hati aufa baik, aufa ayu. kadang terpikir, out of all the people in this world kan, somehow i got to meet you, know you, love you and if there’s one thing im always grateful for, it’s having you by my side all the time, im so grateful for everything, that is why aufa setiap kali solat i never skip to pray for u whether its health and ur happiness.
-
-We’ve been known each other since 6 June 2025 actually thts anniversary punya tarikh but its okay i put it as our tarikh pengenalan, but look at us now, we shared so many moments, made so many memories and somehow experienced new things together i am happy aufa, iam so happy and grateful aufa masih bagi peluang untuk jadi kawan rapat aufa, tempat aufa borak dan luahkan, iam really bersyukur aufa. meybe not every day has been perfect, and maybe we’ve had our misunderstandings, arguments or moments when we didnt quite understand each other. but through everything, im still here, loving you and choosing you. i wouldnt trade this feeling untuk apa ii yang ada dekat dunia ni aufa.
-
-Thank you for being you. thank you for your smiles, aufa punya gelak, your little habits, silly moment aufa and even the things aufa probably dont realise i adore about you. aufa might not see yourself the way i see you, but i hope you know that you are very kind, precious and more than enough for me. 
-
-i know i may not always be the perfect person as u always wanted, sometimes i might say the wrong things, annoy aufa, fail to express what im feeling properly, do not give what u expect me to give, but please know that my love for you is very genuine. im still learning how to love you better every day, yeah sometimes i forgot sebenarnya aufa suka apa aufa tak suka apa but ill keep trying to know how to understand you more and how to become someone you can always feel safe and comfortable with.
-
-on your birthday aufa, i wish you nothing but happiness, good health, success and all the beautiful things that life has to offer to you. i hope every dream you are quietly working towards going to comes true. whenever life gets difficult, i hope you remember that you dont have to face everything alone. i will always be here for you aufa, believing in you and reminding you how capable you are. 
-
-And lastly, i hope we get to celebrate many more birthdays together until we married. i want more picture cantik aufaa, more random conversations, more gelak ii dengan aufa, and insyaAllah countless memories that we will look back on someday insyaAllah.
-
-No matter how much time passes, i hope we never stop choosing each other.
-
-Happy birthday once again, my favourite 
-
-With all my love,
-hariz
+      Wishing you a bright year ahead, semoga murah rezeki.
       <br><br>
-      1 year, 6 months and 27 days,
-      and i do still choose you every single time.
+      I'd still choose you every single time.
       <br><br>
-      I love you, Aufa. ♡
+      I love you, Aufa. 
     </p>
     <div class="decor">💗</div>
   </div>
 
-  <p style="margin-top:45px">↓ A little collection of us ↓</p>
+  <p style="margin-top:45px">↓ A little collection of aufa ↓</p>
 </section>
 
 <section class="section">
   <div class="decor">🌷 ♡ 🌷</div>
-  <h2>Our Little Memories</h2>
-  <p class="section-intro">
-    🦝
-  </p>
+  <h2>Little Memories of Aufa</h2>
+  <p>♡</p>
 
   <div class="gallery">
 
     <div class="photo" style="--tilt:-2deg">
-      <img src="IMG_0720.jpeg" alt="Our memory 1">
-      <p>🩷</p>
-    </div>
-
-    <div class="photo" style="--tilt:2deg">
-      <img src="IMG_1045.jpeg" alt="Our memory 2">
-      <p>🩵</p>
-    </div>
-
-    <div class="photo" style="--tilt:2deg">
-      <img src="IMG_2126.jpeg" alt="Our memory 3">
-      <p>❤️</p>
-    </div>
-
-    <div class="photo" style="--tilt:-2deg">
-      <img src="IMG_2399.jpeg" alt="Our memory 4">
-      <p>💙</p>
-    </div>
-
-    <div class="photo" style="--tilt:-2deg">
-      <img src="IMG_2971.jpeg" alt="Our memory 5">
-      <p>🧡</p>
-    </div>
-
-    <div class="photo" style="--tilt:2deg">
-      <img src="IMG_6840.jpeg" alt="Our memory 6">
+      <img src="IMG_0720.jpeg" alt="Memory 1">
       <p>💜</p>
     </div>
 
     <div class="photo" style="--tilt:2deg">
-      <img src="IMG_7189.jpeg" alt="Our memory 7">
-      <p>💛</p>
+      <img src="IMG_1045.jpeg" alt="Memory 2">
+      <p>🩷</p>
+    </div>
+
+    <div class="photo" style="--tilt:2deg">
+      <img src="IMG_2126.jpeg" alt="Memory 3">
+      <p>🤍</p>
     </div>
 
     <div class="photo" style="--tilt:-2deg">
-      <img src="IMG_8037.jpeg" alt="Our memory 8">
-      <p>💚</p>
+      <img src="IMG_2399.jpeg" alt="Memory 4">
+      <p>🧡</p>
     </div>
 
     <div class="photo" style="--tilt:-2deg">
-      <img src="c5ac6de4-8c97-4675-9752-f7847387a29e.jpeg" alt="Our memory 9">
+      <img src="IMG_2971.jpeg" alt="Memory 5">
       <p>🩶</p>
     </div>
 
     <div class="photo" style="--tilt:2deg">
-      <img src="d48c471e-8fbf-46c8-9195-dc03a3b89f10.jpeg" alt="Our memory 10">
-      <p>🤍</p>
+      <img src="IMG_6840.jpeg" alt="Memory 6">
+      <p>💙</p>
+    </div>
+
+    <div class="photo" style="--tilt:2deg">
+      <img src="IMG_7189.jpeg" alt="Memory 7">
+      <p>💚</p>
+    </div>
+
+    <div class="photo" style="--tilt:-2deg">
+      <img src="IMG_8037.jpeg" alt="Memory 8">
+      <p>❤️</p>
+    </div>
+
+    <div class="photo" style="--tilt:-2deg">
+      <img src="c5ac6de4-8c97-4675-9752-f7847387a29e.jpeg" alt="Memory 9">
+      <p>💛</p>
+    </div>
+
+    <div class="photo" style="--tilt:2deg">
+      <img src="d48c471e-8fbf-46c8-9195-dc03a3b89f10.jpeg" alt="Memory 10">
+      <p>🩵</p>
     </div>
 
   </div>
+</section>
+
+<section class="cake-section">
+  <div class="decor">🎀 ✨ 🎀</div>
+  <h2>Make a Birthday Wish!</h2>
+  <p>Close your eyes Aufa, and make a wish. </p>
+
+  <div class="cake" id="birthdayCake">
+    <div class="cake-top"></div>
+    <div class="cake-body"></div>
+    <div class="candle">
+      <div class="flame"></div>
+    </div>
+  </div>
+
+  <button onclick="blowCandles()">
+    Blow the candles! 
+  </button>
+
+  <div id="cake-message">
+    <h2>Happy Birthday, Aufa! 🎂</h2>
+    <p>
+      I hope all your wishes come true.
+      You deserve all the happiness in this world! 
+    </p>
+    <div class="decor">💗 🌷 ✨</div>
+  </div>
+</section>
+
+<section class="letter-section">
+  <div class="decor">💌 🌷</div>
+  <h2>A Letter For You</h2>
+  <p>There's something I want you to read, Aufa.</p>
+
+  <div class="envelope">
+    <div style="font-size:55px">💌</div>
+    <p>A little letter, written for aufa.</p>
+    <button onclick="openLetter()">Open your letter </button>
+  </div>
+
+  <div id="letter">
+    <h2>To my dearest Aufa, my favourite girl </h2>
+
+    <p>
+      HAPPY BIRTHDAY, AUFA! 
+      <br><br>
+     i hope today reminds you of how special you are, not just to me but to everyone lucky enough to have you in their lives. i wish I could make today as beautiful as you deserve, because honestly aufa, idk how to interpret it, no amount of words could ever fully explain how much you really mean to me aufa.
+      <br><br>
+      Sometimes i wonderhow i can have someone like you in my life. aufa cantik, hati aufa baik, aufa ayu. kadang terpikir, out of all the people in this world kan, somehow i got to meet you, know you, love you and if there’s one thing im always grateful for, it’s having you by my side all the time, im so grateful for everything, that is why aufa setiap kali solat i never skip to pray for u whether its health and ur happiness.
+      <br><br>
+      We’ve been known each other since 6 June 2025 actually thts anniversary punya tarikh but its okay i put it as our tarikh pengenalan, but look at us now, we shared so many moments, made so many memories and somehow experienced new things together i am happy aufa, iam so happy and grateful aufa masih bagi peluang untuk jadi kawan rapat aufa, tempat aufa borak dan luahkan, iam really bersyukur aufa. meybe not every day has been perfect, and maybe we’ve had our misunderstandings, arguments or moments when we didnt quite understand each other. but through everything, im still here, loving you and choosing you. i wouldnt trade this feeling untuk apa ii yang ada dekat dunia ni aufa.
+      <br><br>
+      Thank you for being you. thank you for your smiles, aufa punya gelak, your little habits, silly moment aufa and even the things aufa probably dont realise i adore about you. aufa might not see yourself the way i see you, but i hope you know that you are very kind, precious and more than enough for me. 
+      <br><br>
+      i know i may not always be the perfect person as u always wanted, sometimes i might say the wrong things, annoy aufa, fail to express what im feeling properly, do not give what u expect me to give, but please know that my love for you is very genuine. im still learning how to love you better every day, yeah sometimes i forgot sebenarnya aufa suka apa aufa tak suka apa but ill keep trying to know how to understand you more and how to become someone you can always feel safe and comfortable with.
+      <br><br>
+      on your birthday aufa, i wish you nothing but happiness, good health, success and all the beautiful things that life has to offer to you. i hope every dream you are quietly working towards going to comes true. whenever life gets difficult, i hope you remember that you dont have to face everything alone. i will always be here for you aufa, believing in you and reminding you how capable you are. 
+      <br><br>
+      And lastly, i hope we get to celebrate many more birthdays together until we married. i want more picture cantik aufaa, more random conversations, more gelak ii dengan aufa, and insyaAllah countless memories that we will look back on someday insyaAllah.
+      <br><br>
+      No matter how much time passes, I hope we never
+      stop choosing each other.
+      <br><br>
+      Happy birthday once again, my favourite 
+      <br><br>
+      With all my love,
+hariz
+      
+    </p>
+  </div>
+</section>
+
+<section class="counter-section">
+  <div class="decor">♡ 💗 ♡</div>
+  <h2>Our Little Journey</h2>
+  <p>Every day with you aufa is a memory worth keeping.</p>
+
+  <div class="counter" id="relationshipCounter">
+    Loading our memories...
+  </div>
+  <p>And counting more beautiful days together. ♡</p>
 </section>
 
 <section class="closing">
   <div class="decor">🎀 💗 🌸</div>
   <h2>HAPPY BIRTHDAY AUFA</h2>
   <p>
-    thank you Aufa<br>
-    🦝
+    more us. 
   </p>
-  <div class="decor">I love you, Aufa </div>
+  <h2>I love you, Aufa ♡</h2>
 </section>
 
 <footer>
-  just for you
+  just for you. ♡
 </footer>
 
 <script>
 function showSurprise() {
   document.getElementById("surprise").style.display = "block";
+}
+
+function blowCandles() {
+  document.getElementById("birthdayCake").classList.add("blown");
+  document.getElementById("cake-message").style.display = "block";
+}
+
+function openLetter() {
+  document.getElementById("letter").style.display = "block";
+}
+
+function updateCounter() {
+  const start = new Date("2025-06-06T00:00:00");
+  const now = new Date();
+
+  let years = now.getFullYear() - start.getFullYear();
+  let months = now.getMonth() - start.getMonth();
+  let days = now.getDate() - start.getDate();
+
+  if (days < 0) {
+    months--;
+    days += new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      0
+    ).getDate();
+  }
+
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  document.getElementById("relationshipCounter").innerHTML =
+    years + " Years<br>" +
+    months + " Months<br>" +
+    days + " Days ♡";
 }
 
 function createHeart() {
@@ -344,10 +528,11 @@ function createHeart() {
   heart.style.fontSize = (15 + Math.random() * 15) + "px";
   heart.style.color = "#e9a9c2";
   document.body.appendChild(heart);
-
   setTimeout(() => heart.remove(), 7000);
 }
 
+updateCounter();
+setInterval(updateCounter, 60000);
 setInterval(createHeart, 1400);
 </script>
 
